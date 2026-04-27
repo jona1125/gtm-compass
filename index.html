@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP x ファンエンゲージ GTM 羅針盤</title>
+<style>
+  :root {
+    --bg: #f8f7ff;
+    --surface: #ffffff;
+    --surface2: #f1f0fb;
+    --border: #e2e0f0;
+    --accent: #6c5ce7;
+    --accent2: #a29bfe;
+    --accent3: #fd79a8;
+    --accent4: #00b894;
+    --accent5: #fdcb6e;
+    --accent6: #e17055;
+    --text: #2d2d3a;
+    --text2: #6b6b80;
+    --tag-bg: #ede9ff;
+    --tag-text: #5a4fcf;
+    --shadow: 0 2px 8px rgba(108,92,231,0.08);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* === HEADER === */
+  header {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(108,92,231,0.25);
+  }
+  header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
+  header span { font-size: 12px; opacity: 0.8; }
+  .header-actions { display: flex; gap: 8px; }
+  .btn {
+    padding: 6px 14px; border-radius: 6px; border: none;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-light { background: rgba(255,255,255,0.2); color: white; }
+  .btn-light:hover { background: rgba(255,255,255,0.35); }
+  .btn-white { background: white; color: var(--accent); }
+  .btn-white:hover { background: #f0eeff; }
+  .btn-danger { background: rgba(253,121,168,0.2); color: white; }
+  .btn-danger:hover { background: rgba(253,121,168,0.4); }
+
+  /* === NAV TABS === */
+  nav {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--accent); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* === MAIN CONTENT === */
+  main {
+    padding: 28px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+  .add-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .add-btn:hover { background: #5a4de0; }
+
+  /* === PAIN POINT CARDS (Section 1) === */
+  .segment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .segment-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s;
+  }
+  .segment-card:hover { box-shadow: 0 4px 16px rgba(108,92,231,0.13); }
+  .segment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .segment-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .segment-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .segment-name { font-weight: 700; font-size: 14px; }
+  .pain-list { list-style: none; }
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pain-item:last-child { border-bottom: none; }
+  .pain-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge-high { background: #ffe0e6; color: #c0392b; }
+  .badge-mid { background: #fff3cd; color: #856404; }
+  .badge-low { background: #d4edda; color: #155724; }
+  [contenteditable] { outline: none; cursor: text; }
+  [contenteditable]:focus {
+    background: #faf9ff;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--accent2);
+    padding: 0 3px;
+  }
+  .pain-text { flex: 1; }
+  .delete-btn {
+    background: none; border: none; color: #ccc;
+    cursor: pointer; font-size: 14px; padding: 0 2px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .delete-btn:hover { color: var(--accent3); }
+  .add-pain-btn {
+    margin-top: 10px;
+    background: none;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    width: 100%;
+    padding: 5px;
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+  }
+  .add-pain-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* === ASSETS TABLE (Section 2) === */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .asset-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .asset-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .asset-type-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+  .asset-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .status-todo { background: #f0f0f0; color: #888; }
+  .status-wip { background: #fff3cd; color: #856404; }
+  .status-done { background: #d4edda; color: #155724; }
+  .asset-title { font-weight: 700; font-size: 13px; }
+  .asset-meta { font-size: 11px; color: var(--text2); }
+  .asset-owner-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+  .asset-status-select {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* === PARTNER MAP (Section 3) === */
+  .partner-table-wrap { overflow-x: auto; }
+  table.partner-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .partner-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .partner-table td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 12px;
+  }
+  .partner-table tr:hover td { background: #faf9ff; }
+  .partner-type-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .type-tech { background: #e0f7fa; color: #006064; }
+  .type-content { background: #f3e5f5; color: #6a1b9a; }
+  .type-dist { background: #e8f5e9; color: #2e7d32; }
+  .type-agency { background: #fff8e1; color: #f57f17; }
+  .type-data { background: #fce4ec; color: #880e4f; }
+  .priority-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .dot-hi { background: #e74c3c; }
+  .dot-mid { background: #f39c12; }
+  .dot-lo { background: #27ae60; }
+  .tags-cell { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mini-tag {
+    font-size: 10px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  /* === ACCOUNT LIST (Section 4) === */
+  .account-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .account-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .account-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s;
+  }
+  .account-card:hover { box-shadow: 0 4px 16px rgba(108,92,231,0.13); }
+  .account-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .account-name { font-weight: 700; font-size: 14px; }
+  .account-segment {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+  .account-detail { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .account-stage-select {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .account-pain-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+
+  /* === ROADMAP (Section 5) === */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .roadmap-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .roadmap-grid { grid-template-columns: 1fr; } }
+  .phase-col {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .phase-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .phase-title { font-weight: 700; font-size: 13px; }
+  .phase-period { font-size: 11px; color: var(--text2); }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .action-item:last-of-type { border-bottom: none; }
+  .action-check {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    appearance: none;
+    background: white;
+    transition: all 0.15s;
+  }
+  .action-check:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .action-check:checked + .action-text { text-decoration: line-through; color: var(--text2); }
+  .action-text { flex: 1; font-size: 12px; }
+  .action-owner {
+    font-size: 10px;
+    color: var(--text2);
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .add-action-btn {
+    margin-top: 10px;
+    background: none;
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    width: 100%;
+    padding: 5px;
+    font-size: 11px;
+    color: var(--text2);
+    cursor: pointer;
+  }
+  .add-action-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* === NOTES PANEL === */
+  .notes-bar {
+    position: fixed;
+    bottom: 0; right: 0;
+    width: 320px;
+    background: var(--surface);
+    border-left: 2px solid var(--border);
+    border-top: 2px solid var(--border);
+    border-radius: 10px 0 0 0;
+    padding: 12px 16px;
+    box-shadow: -2px -2px 12px rgba(108,92,231,0.1);
+    z-index: 200;
+    transition: transform 0.2s;
+  }
+  .notes-bar.collapsed { transform: translateY(calc(100% - 40px)); }
+  .notes-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .notes-title { font-weight: 700; font-size: 13px; color: var(--accent); }
+  #meeting-notes {
+    width: 100%;
+    height: 140px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 12px;
+    font-family: inherit;
+    resize: vertical;
+    color: var(--text);
+    background: var(--bg);
+  }
+  #meeting-notes:focus { outline: none; border-color: var(--accent2); }
+
+  /* === TOAST === */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #2d2d3a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.25s;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>IP x ファンエンゲージ GTM 羅針盤</h1>
+    <span>最終更新: <span id="last-saved">未保存</span></span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-light" onclick="exportJSON()">Export JSON</button>
+    <button class="btn btn-light" onclick="document.getElementById('import-file').click()">Import</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="btn btn-danger" onclick="clearAll()">リセット</button>
+    <button class="btn btn-white" onclick="saveAll()">保存</button>
+  </div>
+</header>
+
+<nav>
+  <div class="tab active" onclick="switchTab('market')" data-tab="market">市場機会・ペイン</div>
+  <div class="tab" onclick="switchTab('assets')" data-tab="assets">GTMアセット</div>
+  <div class="tab" onclick="switchTab('partners')" data-tab="partners">パートナーマップ</div>
+  <div class="tab" onclick="switchTab('accounts')" data-tab="accounts">アカウントリスト</div>
+  <div class="tab" onclick="switchTab('roadmap')" data-tab="roadmap">GTMロードマップ</div>
+</nav>
+
+<main>
+  <!-- SECTION 1: 市場機会・ペインポイント -->
+  <div class="section active" id="sec-market">
+    <div class="section-header">
+      <div>
+        <div class="section-title">市場機会・ペインポイント</div>
+        <div class="section-desc">セグメント別に顧客ペインと機会を整理。クリックで直接編集できます。</div>
+      </div>
+      <button class="add-btn" onclick="addSegment()">+ セグメント追加</button>
+    </div>
+    <div class="segment-grid" id="segment-grid"></div>
+  </div>
+
+  <!-- SECTION 2: GTMアセット -->
+  <div class="section" id="sec-assets">
+    <div class="section-header">
+      <div>
+        <div class="section-title">GTMアセット一覧</div>
+        <div class="section-desc">作るべきコンテンツ・ツール・提案書の一覧。ステータスを随時更新。</div>
+      </div>
+      <button class="add-btn" onclick="addAsset()">+ アセット追加</button>
+    </div>
+    <div class="asset-grid" id="asset-grid"></div>
+  </div>
+
+  <!-- SECTION 3: パートナーマップ -->
+  <div class="section" id="sec-partners">
+    <div class="section-header">
+      <div>
+        <div class="section-title">パートナーエコシステムマップ</div>
+        <div class="section-desc">連携すべきパートナー候補を整理。ロール・優先度・ネクストアクションを記入。</div>
+      </div>
+      <button class="add-btn" onclick="addPartner()">+ パートナー追加</button>
+    </div>
+    <div class="partner-table-wrap">
+      <table class="partner-table">
+        <thead>
+          <tr>
+            <th>会社名</th>
+            <th>タイプ</th>
+            <th>連携内容</th>
+            <th>対象セグメント</th>
+            <th>優先度</th>
+            <th>ネクストアクション</th>
+            <th>ステータス</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="partner-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4: アカウントリスト -->
+  <div class="section" id="sec-accounts">
+    <div class="section-header">
+      <div>
+        <div class="section-title">ターゲットアカウントリスト</div>
+        <div class="section-desc">攻めるべき企業リスト。セグメントフィルターで絞り込み。</div>
+      </div>
+      <button class="add-btn" onclick="addAccount()">+ アカウント追加</button>
+    </div>
+    <div class="account-filters" id="account-filters">
+      <button class="filter-btn active" onclick="filterAccounts('all', this)">全て</button>
+    </div>
+    <div class="account-cards" id="account-cards"></div>
+  </div>
+
+  <!-- SECTION 5: GTMロードマップ -->
+  <div class="section" id="sec-roadmap">
+    <div class="section-header">
+      <div>
+        <div class="section-title">GTMロードマップ</div>
+        <div class="section-desc">フェーズ別アクションプラン。チェックで完了マーク。</div>
+      </div>
+    </div>
+    <div class="roadmap-grid" id="roadmap-grid"></div>
+  </div>
+</main>
+
+<!-- ミーティングノート -->
+<div class="notes-bar" id="notes-bar">
+  <div class="notes-toggle" onclick="toggleNotes()">
+    <span class="notes-title">ミーティングノート</span>
+    <span id="notes-arrow">▼</span>
+  </div>
+  <textarea id="meeting-notes" placeholder="議論メモ・気づきをここに..."></textarea>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== INITIAL DATA =====================
+const DEFAULTS = {
+  segments: [
+    {
+      id: 1, name: "アニメ", color: "#6c5ce7",
+      pains: [
+        { id: 1, level: "high", text: "IPごとにファンコミュニティが分散しており、データ統合ができていない" }
+      ]
+    },
+    {
+      id: 2, name: "ゲーム", color: "#00b894",
+      pains: [
+        { id: 1, level: "high", text: "ゲーム外でのファンリテンションが弱く、非プレイ期間にチャーンする" }
+      ]
+    },
+    {
+      id: 3, name: "スポーツ", color: "#e17055",
+      pains: [
+        { id: 1, level: "high", text: "試合観戦以外でのファンタッチポイントが乏しい（オフシーズン問題）" }
+      ]
+    },
+    {
+      id: 4, name: "音楽", color: "#fd79a8",
+      pains: [
+        { id: 1, level: "high", text: "ストリーミング収益依存が高まる中、直接ファンマネタイズが急務" }
+      ]
+    },
+    {
+      id: 5, name: "映画・映像", color: "#fdcb6e",
+      pains: [
+        { id: 1, level: "high", text: "公開ウィンドウ後のファンエンゲージ継続手段がない" }
+      ]
+    }
+  ],
+  assets: [
+    { id: 1, type: "ディスカッションペーパー", title: "IP業界ファンエンゲージ市場レポート2026", desc: "市場規模・ペイン・テクノロジートレンド・成功事例の概要版（8P）", owner: "マーケ", status: "todo" }
+  ],
+  partners: [
+    { id: 1, name: "アクセンチュア（Song / Interactive）", type: "agency", link: "IPホルダー向けCX・デジタル変革の上流コンサル。エンタメ・スポーツ領域に専門チーム保有", segments: ["全セグメント"], priority: "hi", next: "エンタメ担当パートナーへのアプローチ、共同提案スキーム設計", status: "未着手" },
+    { id: 2, name: "PwCコンサルティング（PwC Japan）", type: "agency", link: "スポーツ・メディア・エンタメ特化のSME部門。スポンサー価値算定・IPビジネス戦略で実績", segments: ["スポーツ","映画・映像","音楽"], priority: "hi", next: "SME部門の担当者特定、PoC共同提案", status: "未着手" },
+    { id: 3, name: "デロイト トーマツ（TMT部門）", type: "agency", link: "Technology/Media/Telecom専門。IPライセンス戦略・デジタルファンエコノミーのレポート発行実績", segments: ["アニメ","ゲーム","音楽"], priority: "mid", next: "TMT部門との接点構築、共同リサーチ検討", status: "未着手" },
+    { id: 4, name: "電通・博報堂", type: "agency", link: "大型IPホルダーへの既存営業ルートと制作力。IP×マーケ施策の実行パートナー", segments: ["アニメ","スポーツ","映画・映像"], priority: "hi", next: "担当者アポ取得、共同提案スキーム設計", status: "検討中" },
+    { id: 5, name: "Salesforce / MuleSoft", type: "tech", link: "ファンCRMデータ統合基盤。Marketing Cloud×ファンエンゲージのジョイントGTM", segments: ["全セグメント"], priority: "hi", next: "PoC共同提案のジョイントGTM協議", status: "連携中" },
+    { id: 6, name: "チケットぴあ・イープラス", type: "dist", link: "チケット購買×ファン行動データの連携。リアルイベント起点のエンゲージ計測", segments: ["スポーツ","音楽","映画・映像"], priority: "mid", next: "データAPI連携の技術検討", status: "未着手" },
+    { id: 7, name: "KADOKAWA Connected / ニコニコ", type: "content", link: "アニメ・ゲームIPのファンコミュニティ基盤。UGCデータとの連携", segments: ["アニメ","ゲーム"], priority: "mid", next: "データ連携・共同施策の打診", status: "未着手" },
+    { id: 8, name: "スポーツデータバンク / DataStadium", type: "data", link: "国内スポーツ観戦者・ファンデータの最大手。スポーツ特化のエンゲージ計測に強み", segments: ["スポーツ"], priority: "mid", next: "データ提携の可否検討、共同提案", status: "未着手" }
+  ],
+  accounts: [
+    { id: 1, name: "東映アニメーション", segment: "アニメ", size: "大手", pain: "海外ファンエンゲージ", stage: "認知前", note: "主要IPの海外展開加速中" },
+    { id: 2, name: "集英社", segment: "アニメ", size: "大手", pain: "ファンデータ統合", stage: "認知前", note: "ジャンプIPの多メディア展開" },
+    { id: 3, name: "KADOKAWA", segment: "アニメ", size: "大手", pain: "直接マネタイズ", stage: "認知前", note: "ニコニコ・角川IP群の活用" },
+    { id: 4, name: "バンダイナムコエンターテインメント", segment: "ゲーム", size: "大手", pain: "ゲーム外リテンション", stage: "認知前", note: "IPポートフォリオ多数" },
+    { id: 5, name: "コナミデジタルエンタテインメント", segment: "ゲーム", size: "大手", pain: "ファンデータ統合", stage: "検討中", note: "遊戯王・メタルギアIPの横展開" },
+    { id: 6, name: "サイゲームス", segment: "ゲーム", size: "大手", pain: "ゲーム外コミュニティ", stage: "認知前", note: "グランブルーファンタジーIPの横展開" },
+    { id: 7, name: "Jリーグ事務局", segment: "スポーツ", size: "大手", pain: "オフシーズンエンゲージ", stage: "ヒアリング中", note: "デジタル化予算が通りやすい時期" },
+    { id: 8, name: "Bリーグ", segment: "スポーツ", size: "中堅", pain: "スポンサー価値定量化", stage: "ヒアリング中", note: "デジタルファーストクラブが多い" },
+    { id: 9, name: "読売ジャイアンツ", segment: "スポーツ", size: "大手", pain: "ファン直接接点", stage: "認知前", note: "球団独自のデジタル施策を模索" },
+    { id: 10, name: "楽天イーグルス", segment: "スポーツ", size: "大手", pain: "データ活用", stage: "認知前", note: "楽天グループとのデータ連携" },
+    { id: 11, name: "エイベックス", segment: "音楽", size: "大手", pain: "直接マネタイズ", stage: "認知前", note: "アーティスト直販モデル模索中" },
+    { id: 12, name: "ソニーミュージック", segment: "音楽", size: "大手", pain: "アーティスト直接接点", stage: "検討中", note: "ファンクラブ体制の刷新を検討" },
+    { id: 13, name: "ユニバーサルミュージック", segment: "音楽", size: "大手", pain: "ファンデータ取得", stage: "認知前", note: "グローバル方針とJPローカル施策の整合" },
+    { id: 14, name: "LDH（EXILE系）", segment: "音楽", size: "中堅", pain: "会員エンゲージ深化", stage: "認知前", note: "独自ファンクラブ基盤を保有" },
+    { id: 15, name: "東宝", segment: "映画・映像", size: "大手", pain: "公開後エンゲージ", stage: "認知前", note: "大型IPのファン継続施策" },
+    { id: 16, name: "松竹", segment: "映画・映像", size: "大手", pain: "IP化・横展開", stage: "認知前", note: "歌舞伎・映画IPのデジタル転換" },
+    { id: 17, name: "Netflix Japan", segment: "映画・映像", size: "大手", pain: "ローカルファンコミュニティ", stage: "認知前", note: "日本発コンテンツIPのグローバル展開" },
+    { id: 18, name: "吉本興業", segment: "映画・映像", size: "大手", pain: "タレントIPのファン直接接点", stage: "認知前", note: "ダウンタウン等タレントIPの活用余地" },
+    { id: 19, name: "AbemaTV（サイバーエージェント）", segment: "映画・映像", size: "大手", pain: "視聴者をファンに転換", stage: "検討中", note: "スポーツ・アニメ配信でファン基盤保有" },
+    { id: 20, name: "ポケモン", segment: "アニメ", size: "大手", pain: "グローバルファンデータ統合", stage: "認知前", note: "世界最大規模IPのエンゲージ高度化" }
+  ],
+  phases: [
+    {
+      id: 1, name: "仕込み期", badge: "Phase 1", period: "〜2026年6月", color: "#a29bfe",
+      actions: [
+        { id: 1, text: "GTM羅針盤アプリ（本ツール）完成・社内共有", owner: "PdM", done: false }
+      ]
+    },
+    {
+      id: 2, name: "仮説検証期", badge: "Phase 2", period: "2026年7〜9月", color: "#74b9ff",
+      actions: [
+        { id: 1, text: "スポーツ・ゲームセグメントで3社ヒアリング実施", owner: "セールス", done: false }
+      ]
+    },
+    {
+      id: 3, name: "展開期", badge: "Phase 3", period: "2026年10〜12月", color: "#55efc4",
+      actions: [
+        { id: 1, text: "PoC結果を受けた正式案件化 2社", owner: "セールス", done: false }
+      ]
+    },
+    {
+      id: 4, name: "スケール期", badge: "Phase 4", period: "2027年〜", color: "#ffeaa7",
+      actions: [
+        { id: 1, text: "代理店パートナーを3社以上に拡大", owner: "アライアンス", done: false }
+      ]
+    }
+  ]
+};
+
+// ===================== STATE =====================
+let state = { segments: [], assets: [], partners: [], accounts: [], phases: [], notes: "" };
+
+function loadState() {
+  const saved = localStorage.getItem("gtm-compass-v4");
+  if (saved) {
+    try { state = JSON.parse(saved); }
+    catch(e) { state = deepClone(DEFAULTS); }
+  } else {
+    state = deepClone(DEFAULTS);
+  }
+}
+function saveState() {
+  localStorage.setItem("gtm-compass-v4", JSON.stringify(state));
+  const now = new Date();
+  document.getElementById("last-saved").textContent =
+    now.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+}
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function nextId(arr) { return arr.length ? Math.max(...arr.map(x => x.id)) + 1 : 1; }
+
+// ===================== TABS =====================
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-" + name).classList.add("active");
+}
+
+// ===================== SECTION 1: SEGMENTS =====================
+const SEGMENT_COLORS = ["#6c5ce7","#00b894","#e17055","#fd79a8","#fdcb6e","#74b9ff","#a29bfe","#55efc4"];
+function renderSegments() {
+  const grid = document.getElementById("segment-grid");
+  grid.innerHTML = "";
+  state.segments.forEach(seg => {
+    const card = document.createElement("div");
+    card.className = "segment-card";
+    card.innerHTML = `
+      <div class="segment-card-header">
+        <div class="segment-label">
+          <div class="segment-dot" style="background:${seg.color}"></div>
+          <div class="segment-name" contenteditable="true" data-seg="${seg.id}" data-field="name">${esc(seg.name)}</div>
+        </div>
+        <button class="delete-btn" onclick="deleteSegment(${seg.id})" title="削除">✕</button>
+      </div>
+      <ul class="pain-list" id="pain-list-${seg.id}">
+        ${seg.pains.map(p => renderPainItem(seg.id, p)).join("")}
+      </ul>
+      <button class="add-pain-btn" onclick="addPain(${seg.id})">+ ペイン追加</button>
+    `;
+    grid.appendChild(card);
+    card.querySelectorAll("[contenteditable]").forEach(el => {
+      el.addEventListener("blur", onEditBlur);
+    });
+  });
+}
+function renderPainItem(segId, p) {
+  return `<li class="pain-item" id="pain-${segId}-${p.id}">
+    <span class="pain-badge ${levelClass(p.level)}" onclick="cyclePainLevel(${segId},${p.id})" style="cursor:pointer" title="クリックで変更">${levelLabel(p.level)}</span>
+    <span class="pain-text" contenteditable="true" data-seg="${segId}" data-pain="${p.id}" data-field="pain-text">${esc(p.text)}</span>
+    <button class="delete-btn" onclick="deletePain(${segId},${p.id})" title="削除">✕</button>
+  </li>`;
+}
+function levelClass(l) { return l==="high"?"badge-high":l==="mid"?"badge-mid":"badge-low"; }
+function levelLabel(l) { return l==="high"?"高":"l"==="mid"?"中":"低"; }
+function cyclePainLevel(segId, painId) {
+  const seg = state.segments.find(s => s.id===segId);
+  const p = seg.pains.find(x => x.id===painId);
+  p.level = p.level==="high"?"mid":p.level==="mid"?"low":"high";
+  saveState();
+  renderSegments();
+}
+function addSegment() {
+  const color = SEGMENT_COLORS[state.segments.length % SEGMENT_COLORS.length];
+  state.segments.push({ id: nextId(state.segments), name: "新セグメント", color, pains: [] });
+  saveState(); renderSegments();
+}
+function deleteSegment(id) {
+  if (!confirm("このセグメントを削除しますか？")) return;
+  state.segments = state.segments.filter(s => s.id !== id);
+  saveState(); renderSegments();
+}
+function addPain(segId) {
+  const seg = state.segments.find(s => s.id===segId);
+  seg.pains.push({ id: nextId(seg.pains), level: "mid", text: "（ペインを入力）" });
+  saveState(); renderSegments();
+}
+function deletePain(segId, painId) {
+  const seg = state.segments.find(s => s.id===segId);
+  seg.pains = seg.pains.filter(p => p.id !== painId);
+  saveState(); renderSegments();
+}
+function onEditBlur(e) {
+  const el = e.target;
+  const segId = parseInt(el.dataset.seg);
+  const field = el.dataset.field;
+  const seg = state.segments.find(s => s.id===segId);
+  if (!seg) return;
+  if (field==="name") { seg.name = el.textContent.trim(); }
+  if (field==="pain-text") {
+    const painId = parseInt(el.dataset.pain);
+    const p = seg.pains.find(x => x.id===painId);
+    if (p) p.text = el.textContent.trim();
+  }
+  saveState();
+}
+
+// ===================== SECTION 2: ASSETS =====================
+const ASSET_TYPES = ["デモ/ツール","ディスカッションペーパー","提案テンプレ","コンテンツ","パートナー向け","イベント"];
+function renderAssets() {
+  const grid = document.getElementById("asset-grid");
+  grid.innerHTML = "";
+  state.assets.forEach(a => {
+    const card = document.createElement("div");
+    card.className = "asset-card";
+    card.innerHTML = `
+      <div class="asset-card-top">
+        <span class="asset-type-badge">${esc(a.type)}</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <select class="asset-status-select" data-id="${a.id}" onchange="updateAssetStatus(${a.id},this.value)">
+            <option value="todo" ${a.status==="todo"?"selected":""}>未着手</option>
+            <option value="wip" ${a.status==="wip"?"selected":""}>進行中</option>
+            <option value="done" ${a.status==="done"?"selected":""}>完了</option>
+          </select>
+          <button class="delete-btn" onclick="deleteAsset(${a.id})">✕</button>
+        </div>
+      </div>
+      <div class="asset-title" contenteditable="true" data-id="${a.id}" data-af="title">${esc(a.title)}</div>
+      <div class="asset-meta" contenteditable="true" data-id="${a.id}" data-af="desc">${esc(a.desc)}</div>
+      <div class="asset-owner-row">担当: <span contenteditable="true" data-id="${a.id}" data-af="owner">${esc(a.owner)}</span></div>
+    `;
+    grid.appendChild(card);
+    card.querySelectorAll("[contenteditable]").forEach(el => {
+      el.addEventListener("blur", onAssetBlur);
+    });
+  });
+}
+function onAssetBlur(e) {
+  const el = e.target;
+  const id = parseInt(el.dataset.id);
+  const field = el.dataset.af;
+  const a = state.assets.find(x => x.id===id);
+  if (a) a[field] = el.textContent.trim();
+  saveState();
+}
+function updateAssetStatus(id, val) {
+  const a = state.assets.find(x => x.id===id);
+  if (a) { a.status = val; saveState(); }
+}
+function addAsset() {
+  state.assets.push({ id: nextId(state.assets), type: "コンテンツ", title: "新アセット", desc: "", owner: "", status: "todo" });
+  saveState(); renderAssets();
+}
+function deleteAsset(id) {
+  state.assets = state.assets.filter(a => a.id !== id);
+  saveState(); renderAssets();
+}
+
+// ===================== SECTION 3: PARTNERS =====================
+const PARTNER_TYPES = { tech:"テック", content:"コンテンツ", dist:"流通/PF", agency:"代理店", data:"データ" };
+const PARTNER_TYPE_CSS = { tech:"type-tech", content:"type-content", dist:"type-dist", agency:"type-agency", data:"type-data" };
+function renderPartners() {
+  const tbody = document.getElementById("partner-tbody");
+  tbody.innerHTML = "";
+  state.partners.forEach(p => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span contenteditable="true" data-pid="${p.id}" data-pf="name" style="font-weight:700">${esc(p.name)}</span></td>
+      <td>
+        <select class="asset-status-select" onchange="updatePartnerField(${p.id},'type',this.value)">
+          ${Object.entries(PARTNER_TYPES).map(([k,v])=>`<option value="${k}" ${p.type===k?"selected":""}>${v}</option>`).join("")}
+        </select>
+      </td>
+      <td><span contenteditable="true" data-pid="${p.id}" data-pf="link">${esc(p.link)}</span></td>
+      <td><span contenteditable="true" data-pid="${p.id}" data-pf="segments" style="font-size:12px">${esc(p.segments.join(", "))}</span></td>
+      <td>
+        <select class="asset-status-select" onchange="updatePartnerField(${p.id},'priority',this.value)">
+          <option value="hi" ${p.priority==="hi"?"selected":""}>高</option>
+          <option value="mid" ${p.priority==="mid"?"selected":""}>中</option>
+          <option value="lo" ${p.priority==="lo"?"selected":""}>低</option>
+        </select>
+      </td>
+      <td><span contenteditable="true" data-pid="${p.id}" data-pf="next">${esc(p.next)}</span></td>
+      <td><span contenteditable="true" data-pid="${p.id}" data-pf="status">${esc(p.status)}</span></td>
+      <td><button class="delete-btn" onclick="deletePartner(${p.id})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+    tr.querySelectorAll("[contenteditable]").forEach(el => {
+      el.addEventListener("blur", onPartnerBlur);
+    });
+  });
+}
+function onPartnerBlur(e) {
+  const el = e.target;
+  const id = parseInt(el.dataset.pid);
+  const field = el.dataset.pf;
+  const p = state.partners.find(x => x.id===id);
+  if (!p) return;
+  if (field === "segments") {
+    p.segments = el.textContent.split(",").map(s => s.trim()).filter(Boolean);
+  } else {
+    p[field] = el.textContent.trim();
+  }
+  saveState();
+}
+function updatePartnerField(id, field, val) {
+  const p = state.partners.find(x => x.id===id);
+  if (p) { p[field] = val; saveState(); }
+}
+function addPartner() {
+  state.partners.push({ id: nextId(state.partners), name: "新パートナー", type: "tech", link: "", segments: [], priority: "mid", next: "", status: "未着手" });
+  saveState(); renderPartners();
+}
+function deletePartner(id) {
+  state.partners = state.partners.filter(p => p.id !== id);
+  saveState(); renderPartners();
+}
+
+// ===================== SECTION 4: ACCOUNTS =====================
+const SEG_COLORS_MAP = { "アニメ":"#ede9ff","ゲーム":"#d4f5ec","スポーツ":"#fde8e4","音楽":"#fde8f1","映画・映像":"#fff8e6" };
+const SEG_TEXT_MAP = { "アニメ":"#5a4fcf","ゲーム":"#00796b","スポーツ":"#b03a2e","音楽":"#a93068","映画・映像":"#a07800" };
+let activeFilter = "all";
+function renderAccounts() {
+  const cards = document.getElementById("account-cards");
+  cards.innerHTML = "";
+  // filters
+  const segs = [...new Set(state.accounts.map(a => a.segment))];
+  const filterDiv = document.getElementById("account-filters");
+  filterDiv.innerHTML = `<button class="filter-btn ${activeFilter==="all"?"active":""}" onclick="filterAccounts('all',this)">全て</button>`;
+  segs.forEach(s => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (activeFilter===s?" active":"");
+    btn.textContent = s;
+    btn.onclick = () => filterAccounts(s, btn);
+    filterDiv.appendChild(btn);
+  });
+  // cards
+  const filtered = activeFilter==="all" ? state.accounts : state.accounts.filter(a => a.segment===activeFilter);
+  filtered.forEach(a => {
+    const bg = SEG_COLORS_MAP[a.segment] || "#f0f0f0";
+    const tc = SEG_TEXT_MAP[a.segment] || "#444";
+    const card = document.createElement("div");
+    card.className = "account-card";
+    card.innerHTML = `
+      <div class="account-card-top">
+        <div class="account-name" contenteditable="true" data-aid="${a.id}" data-aaf="name">${esc(a.name)}</div>
+        <span class="account-segment" style="background:${bg};color:${tc}">${esc(a.segment)}</span>
+      </div>
+      <div class="account-detail" contenteditable="true" data-aid="${a.id}" data-aaf="note">${esc(a.note)}</div>
+      <div class="account-pain-tags">
+        <span class="mini-tag">${esc(a.pain)}</span>
+        <span class="mini-tag">${esc(a.size)}</span>
+      </div>
+      <select class="account-stage-select" onchange="updateAccountStage(${a.id},this.value)">
+        <option value="認知前" ${a.stage==="認知前"?"selected":""}>認知前</option>
+        <option value="ヒアリング中" ${a.stage==="ヒアリング中"?"selected":""}>ヒアリング中</option>
+        <option value="検討中" ${a.stage==="検討中"?"selected":""}>検討中</option>
+        <option value="提案済み" ${a.stage==="提案済み"?"selected":""}>提案済み</option>
+        <option value="PoC中" ${a.stage==="PoC中"?"selected":""}>PoC中</option>
+        <option value="成約" ${a.stage==="成約"?"selected":""}>成約</option>
+      </select>
+      <button class="delete-btn" style="margin-top:6px" onclick="deleteAccount(${a.id})">✕ 削除</button>
+    `;
+    cards.appendChild(card);
+    card.querySelectorAll("[contenteditable]").forEach(el => {
+      el.addEventListener("blur", onAccountBlur);
+    });
+  });
+}
+function onAccountBlur(e) {
+  const el = e.target;
+  const id = parseInt(el.dataset.aid);
+  const field = el.dataset.aaf;
+  const a = state.accounts.find(x => x.id===id);
+  if (a) a[field] = el.textContent.trim();
+  saveState();
+}
+function updateAccountStage(id, val) {
+  const a = state.accounts.find(x => x.id===id);
+  if (a) { a.stage = val; saveState(); }
+}
+function filterAccounts(seg, btn) {
+  activeFilter = seg;
+  renderAccounts();
+}
+function addAccount() {
+  state.accounts.push({ id: nextId(state.accounts), name: "新規アカウント", segment: "アニメ", size: "中堅", pain: "未分類", stage: "認知前", note: "" });
+  saveState(); renderAccounts();
+}
+function deleteAccount(id) {
+  state.accounts = state.accounts.filter(a => a.id !== id);
+  saveState(); renderAccounts();
+}
+
+// ===================== SECTION 5: ROADMAP =====================
+const PHASE_COLORS = ["#a29bfe","#74b9ff","#55efc4","#ffeaa7"];
+function renderRoadmap() {
+  const grid = document.getElementById("roadmap-grid");
+  grid.innerHTML = "";
+  state.phases.forEach(ph => {
+    const col = document.createElement("div");
+    col.className = "phase-col";
+    col.innerHTML = `
+      <div class="phase-header">
+        <span class="phase-badge" style="background:${ph.color}22;color:${ph.color}">${esc(ph.badge)}</span>
+        <div>
+          <div class="phase-title" contenteditable="true" data-phid="${ph.id}" data-phf="name">${esc(ph.name)}</div>
+          <div class="phase-period" contenteditable="true" data-phid="${ph.id}" data-phf="period">${esc(ph.period)}</div>
+        </div>
+      </div>
+      ${ph.actions.map(ac => `
+        <div class="action-item">
+          <input type="checkbox" class="action-check" ${ac.done?"checked":""} onchange="toggleAction(${ph.id},${ac.id},this.checked)">
+          <span class="action-text" contenteditable="true" data-phid="${ph.id}" data-acid="${ac.id}">${esc(ac.text)}</span>
+          <span class="action-owner" contenteditable="true" data-phid="${ph.id}" data-acid="${ac.id}" data-acf="owner">${esc(ac.owner)}</span>
+          <button class="delete-btn" onclick="deleteAction(${ph.id},${ac.id})">✕</button>
+        </div>
+      `).join("")}
+      <button class="add-action-btn" onclick="addAction(${ph.id})">+ アクション追加</button>
+    `;
+    grid.appendChild(col);
+    col.querySelectorAll("[contenteditable]").forEach(el => {
+      el.addEventListener("blur", onRoadmapBlur);
+    });
+  });
+}
+function onRoadmapBlur(e) {
+  const el = e.target;
+  const phId = parseInt(el.dataset.phid);
+  const ph = state.phases.find(x => x.id===phId);
+  if (!ph) return;
+  if (el.dataset.phf) { ph[el.dataset.phf] = el.textContent.trim(); }
+  if (el.dataset.acid) {
+    const acId = parseInt(el.dataset.acid);
+    const ac = ph.actions.find(x => x.id===acId);
+    if (ac) {
+      if (el.dataset.acf==="owner") ac.owner = el.textContent.trim();
+      else ac.text = el.textContent.trim();
+    }
+  }
+  saveState();
+}
+function toggleAction(phId, acId, checked) {
+  const ph = state.phases.find(x => x.id===phId);
+  const ac = ph.actions.find(x => x.id===acId);
+  if (ac) { ac.done = checked; saveState(); }
+}
+function addAction(phId) {
+  const ph = state.phases.find(x => x.id===phId);
+  ph.actions.push({ id: nextId(ph.actions), text: "新アクション", owner: "", done: false });
+  saveState(); renderRoadmap();
+}
+function deleteAction(phId, acId) {
+  const ph = state.phases.find(x => x.id===phId);
+  ph.actions = ph.actions.filter(a => a.id !== acId);
+  saveState(); renderRoadmap();
+}
+
+// ===================== NOTES =====================
+let notesCollapsed = false;
+function toggleNotes() {
+  notesCollapsed = !notesCollapsed;
+  document.getElementById("notes-bar").classList.toggle("collapsed", notesCollapsed);
+  document.getElementById("notes-arrow").textContent = notesCollapsed ? "▲" : "▼";
+}
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("meeting-notes").addEventListener("input", e => {
+    state.notes = e.target.value;
+    saveState();
+  });
+});
+
+// ===================== GLOBAL ACTIONS =====================
+function saveAll() {
+  state.notes = document.getElementById("meeting-notes").value;
+  saveState();
+  showToast("保存しました");
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gtm-compass-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  showToast("JSONをエクスポートしました");
+}
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      state = JSON.parse(e.target.result);
+      saveState(); renderAll();
+      showToast("インポートしました");
+    } catch { showToast("JSONの読み込みに失敗しました"); }
+  };
+  reader.readAsText(file);
+}
+function clearAll() {
+  if (!confirm("全データをリセットします。よろしいですか？")) return;
+  state = deepClone(DEFAULTS);
+  saveState(); renderAll();
+  showToast("リセットしました");
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+function esc(s) {
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ===================== INIT =====================
+function renderAll() {
+  renderSegments();
+  renderAssets();
+  renderPartners();
+  renderAccounts();
+  renderRoadmap();
+  document.getElementById("meeting-notes").value = state.notes || "";
+}
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
